@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>Rubika Control</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#18234b,#080b18 65%);
+ color:#fff;font-family:Tahoma,Arial,sans-serif;
+}
+button{font:inherit}
+.screen{
+ min-height:100vh;display:grid;place-items:center;
+ padding:22px;
+}
+.shell{width:min(100%,760px);text-align:center}
+.brand{color:#35e8ff;font-size:14px;letter-spacing:2px;margin-bottom:30px}
+h1{font-size:clamp(26px,5vw,40px);margin-bottom:12px}
+.sub{color:#9ba8c7;line-height:2;font-size:14px;margin-bottom:35px}
+.choices{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;max-width:540px;margin:auto
+}
+.choice{
+ min-height:185px;padding:24px 12px;
+ border:1px solid #273252;border-radius:22px;
+ background:linear-gradient(145deg,#141c36,#0d1225);
+ color:white;cursor:pointer;
+ box-shadow:0 12px 35px #0003;
+}
+.choice:hover,.choice:focus-visible{
+ outline:none;border-color:#35e8ff;
+}
+.choice svg{
+ width:52px;height:52px;color:#35e8ff;
+ margin-bottom:16px;
+}
+.choice strong{display:block;font-size:18px;margin-bottom:9px}
+.choice small{color:#9ba8c7}
+.note{color:#7784a6;font-size:11px;margin-top:24px}
+
+#dashboard{
+ display:none;width:min(100%,1000px);text-align:right
+}
+.topbar{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;margin-bottom:22px
+}
+.topbar h2{font-size:22px}
+.tag{
+ color:#35e8ff;border:1px solid #35e8ff66;
+ border-radius:30px;padding:9px 12px;font-size:12px
+}
+.layout{
+ display:grid;grid-template-columns:220px 1fr;gap:16px
+}
+.side,.content{
+ background:#10162b;border:1px solid #273252;
+ border-radius:18px;padding:16px
+}
+.side button{
+ display:block;width:100%;text-align:right;
+ background:transparent;color:#c5cde2;
+ border:0;padding:13px;border-radius:10px;cursor:pointer
+}
+.side button.active{background:#1b2a49;color:#35e8ff}
+.content h3{margin-top:0}
+.content p{color:#9ba8c7;line-height:2;font-size:13px}
+.back{
+ background:transparent;color:#9ba8c7;
+ border:1px solid #273252;padding:9px 12px;
+ border-radius:10px;cursor:pointer
+}
+body.mobile #dashboard{width:100%}
+body.mobile .layout{grid-template-columns:1fr}
+body.mobile .side{display:flex;overflow-x:auto;gap:5px}
+body.mobile .side button{white-space:nowrap;width:auto}
+@media(max-width:520px){
+ .choices{gap:10px}
+ .choice{min-height:155px;padding:18px 8px}
+ .choice svg{width:43px;height:43px}
+ .choice strong{font-size:16px}
+ .layout{grid-template-columns:1fr}
+ .side{display:flex;overflow-x:auto;gap:5px}
+ .side button{white-space:nowrap;width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<main class="screen">
+
+<section class="shell" id="welcome">
+ <div class="brand">⌘ RUBIKA CONTROL</div>
+ <h1>ورودت با چیه؟</h1>
+ <p class="sub">
+ برای تنظیم اندازه و چیدمان پنل، دستگاهت رو انتخاب کن.
+ </p>
+
+ <div class="choices">
+
+  <button class="choice" onclick="enterPanel('mobile')">
+   <svg viewBox="0 0 48 48" fill="none"
+    stroke="currentColor" stroke-width="2">
+    <rect x="13" y="3" width="22" height="42" rx="4"/>
+    <path d="M20 8h8M21 39h6"/>
+   </svg>
+   <strong>گوشی</strong>
+   <small>رابط جمع‌وجور موبایل</small>
+  </button>
+
+  <button class="choice" onclick="enterPanel('desktop')">
+   <svg viewBox="0 0 48 48" fill="none"
+    stroke="currentColor" stroke-width="2">
+    <rect x="3" y="5" width="42" height="29" rx="3"/>
+    <path d="M18 43h12M24 34v9M14 43h20"/>
+   </svg>
+   <strong>لپ‌تاپ</strong>
+   <small>نمایش گسترده دسکتاپ</small>
+  </button>
+
+ </div>
+ <div class="note">RUBIKA CONTROL PANEL</div>
+</section>
+
+<section id="dashboard">
+
+ <header class="topbar">
+  <div>
+   <div class="brand">RUBIKA CONTROL</div>
+   <h2>پنل مدیریت ربات</h2>
+  </div>
+  <div>
+   <span class="tag" id="deviceLabel"></span>
+   <button class="back" onclick="backToWelcome()">تغییر دستگاه</button>
+  </div>
+ </header>
+
+ <div class="layout">
+  <nav class="side">
+   <button class="active" onclick="showSection(this,'overview')">نمای کلی</button>
+   <button onclick="showSection(this,'messages')">پیام‌ها</button>
+   <button onclick="showSection(this,'settings')">تنظیمات ربات</button>
+  </nav>
+
+  <section class="content" id="panelContent">
+   <h3>خوش اومدی 👋</h3>
+   <p>
+    پوسته اولیه پنل آماده است.
+    اتصال واقعی به API روبیکا هنوز انجام نشده است.
+   </p>
+  </section>
+ </div>
+</section>
+
+</main>
+
+<script>
+function enterPanel(device){
+ document.body.classList.toggle("mobile",device==="mobile");
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("deviceLabel").textContent=
+ device==="mobile"?"حالت گوشی":"حالت لپ‌تاپ";
+}
+
+function backToWelcome(){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("welcome").style.display="block";
+}
+
+function showSection(button,section){
+ document.querySelectorAll(".side button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+
+ const data={
+ overview:["نمای کلی","وضعیت ظاهری پنل آماده است. برای نمایش آمار واقعی باید ربات متصل شود."],
+ messages:["مدیریت پیام‌ها","پس از اتصال API روبیکا، پیام‌های دریافتی در این قسمت نمایش داده می‌شوند."],
+ settings:["تنظیمات ربات","توکن ربات باید فقط از متغیر محیطی سرور خوانده شود."]
+ };
+
+ document.getElementById("panelContent").innerHTML=
+ "<h3>"+data[section][0]+"</h3><p>"+data[section][1]+"</p>";
+}
+</script>
+
+</body>
+</html>
