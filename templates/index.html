@@ -4,195 +4,979 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b18">
-<title>Rubika Control</title>
+<title>IrDataBase | Admin Panel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at top,#18234b,#080b18 65%);
- color:#fff;font-family:Tahoma,Arial,sans-serif;
+:root {
+    --bg: #090b14;
+    --panel: #111426;
+    --panel2: #171b30;
+    --border: #282d45;
+    --purple: #9670ff;
+    --gold: #d7b56d;
+    --text: #f0eff9;
+    --muted: #8d91a9;
+    --green: #40d6a0;
+    --red: #ff637b;
 }
-button{font:inherit}
-.screen{
- min-height:100vh;display:grid;place-items:center;
- padding:22px;
-}
-.shell{width:min(100%,760px);text-align:center}
-.brand{color:#35e8ff;font-size:14px;letter-spacing:2px;margin-bottom:30px}
-h1{font-size:clamp(26px,5vw,40px);margin-bottom:12px}
-.sub{color:#9ba8c7;line-height:2;font-size:14px;margin-bottom:35px}
-.choices{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;max-width:540px;margin:auto
-}
-.choice{
- min-height:185px;padding:24px 12px;
- border:1px solid #273252;border-radius:22px;
- background:linear-gradient(145deg,#141c36,#0d1225);
- color:white;cursor:pointer;
- box-shadow:0 12px 35px #0003;
-}
-.choice:hover,.choice:focus-visible{
- outline:none;border-color:#35e8ff;
-}
-.choice svg{
- width:52px;height:52px;color:#35e8ff;
- margin-bottom:16px;
-}
-.choice strong{display:block;font-size:18px;margin-bottom:9px}
-.choice small{color:#9ba8c7}
-.note{color:#7784a6;font-size:11px;margin-top:24px}
 
-#dashboard{
- display:none;width:min(100%,1000px);text-align:right
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, sans-serif;
 }
-.topbar{
- display:flex;align-items:center;
- justify-content:space-between;gap:12px;margin-bottom:22px
+
+button, input, textarea, select {
+    font: inherit;
 }
-.topbar h2{font-size:22px}
-.tag{
- color:#35e8ff;border:1px solid #35e8ff66;
- border-radius:30px;padding:9px 12px;font-size:12px
+
+button { cursor: pointer; }
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
-.layout{
- display:grid;grid-template-columns:220px 1fr;gap:16px
+
+.login-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 390px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
 }
-.side,.content{
- background:#10162b;border:1px solid #273252;
- border-radius:18px;padding:16px
+
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
-.side button{
- display:block;width:100%;text-align:right;
- background:transparent;color:#c5cde2;
- border:0;padding:13px;border-radius:10px;cursor:pointer
+
+.login-card input {
+    width: 100%;
+    margin: 22px 0 12px;
 }
-.side button.active{background:#1b2a49;color:#35e8ff}
-.content h3{margin-top:0}
-.content p{color:#9ba8c7;line-height:2;font-size:13px}
-.back{
- background:transparent;color:#9ba8c7;
- border:1px solid #273252;padding:9px 12px;
- border-radius:10px;cursor:pointer
+
+input, textarea, select {
+    background: #0c1020;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    width: 100%;
 }
-body.mobile #dashboard{width:100%}
-body.mobile .layout{grid-template-columns:1fr}
-body.mobile .side{display:flex;overflow-x:auto;gap:5px}
-body.mobile .side button{white-space:nowrap;width:auto}
-@media(max-width:520px){
- .choices{gap:10px}
- .choice{min-height:155px;padding:18px 8px}
- .choice svg{width:43px;height:43px}
- .choice strong{font-size:16px}
- .layout{grid-template-columns:1fr}
- .side{display:flex;overflow-x:auto;gap:5px}
- .side button{white-space:nowrap;width:auto}
+
+input:focus, textarea:focus {
+    border-color: var(--purple);
 }
-@media(prefers-reduced-motion:reduce){
- *{scroll-behavior:auto!important;transition:none!important}
+
+.primary {
+    background: linear-gradient(120deg, #7654db, #a27bff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 700;
+}
+
+.login-card .primary { width: 100%; }
+
+.error {
+    color: var(--red);
+    font-size: 13px;
+}
+
+.app { display: none; }
+
+.sidebar {
+    width: 245px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: #101325;
+    border-left: 1px solid var(--border);
+    padding: 25px 16px;
+    z-index: 5;
+}
+
+.sidebar .logo {
+    padding: 8px 12px 30px;
+    font-size: 21px;
+}
+
+.sidebar small {
+    display: block;
+    color: var(--muted);
+    padding: 10px 12px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav button {
+    border: 0;
+    text-align: right;
+    color: #a7abc1;
+    background: transparent;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+.nav button.active, .nav button:hover {
+    background: #24203e;
+    color: #c4aaff;
+}
+
+.main {
+    margin-right: 245px;
+    padding: 28px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 23px; margin: 0; }
+.subtitle { color: var(--muted); font-size: 13px; }
+
+.status {
+    color: var(--green);
+    background: #12352c;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat-label { color: var(--muted); font-size: 13px; }
+.stat-number {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+.gold { color: var(--gold); }
+.purple { color: var(--purple); }
+.green { color: var(--green); }
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.panel-head h2 { font-size: 16px; margin: 0; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    text-align: right;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th { color: var(--muted); font-weight: 500; }
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 35px;
+}
+
+.search { max-width: 260px; }
+
+.badge {
+    border-radius: 20px;
+    padding: 4px 9px;
+    font-size: 11px;
+    background: #282c43;
+}
+
+.badge.new { color: var(--gold); }
+.badge.answered { color: var(--green); }
+.badge.closed { color: var(--red); }
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 15px;
+    min-height: 500px;
+}
+
+.chat-list {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow-y: auto;
+    max-height: 600px;
+}
+
+.chat-item {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.chat-item:hover, .chat-item.selected {
+    background: #24203e;
+}
+
+.chat-name { font-weight: 600; }
+.chat-date { color: var(--muted); font-size: 11px; }
+
+.chat-window {
+    background: #0e1120;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.messages {
+    flex: 1;
+    padding: 17px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bubble {
+    padding: 11px 14px;
+    max-width: 80%;
+    border-radius: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bubble.user {
+    background: #20243a;
+    align-self: flex-start;
+}
+
+.bubble.admin {
+    background: #35265d;
+    align-self: flex-end;
+}
+
+.composer {
+    display: flex;
+    gap: 9px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.composer input { flex: 1; }
+
+.actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.secondary {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 12px;
+}
+
+.danger {
+    color: var(--red);
+    border-color: #65303d;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.profile-field {
+    background: #0d1020;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.profile-field small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.progress {
+    height: 9px;
+    border-radius: 20px;
+    background: #282d45;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+}
+
+.menu { position: relative; }
+
+.menu-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 40px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 170px;
+    z-index: 3;
+    padding: 6px;
+}
+
+.menu-content button {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 10px;
+    border: 0;
+    color: var(--text);
+    background: transparent;
+}
+
+.menu-content button:hover { background: #302747; }
+
+.menu.open .menu-content { display: block; }
+
+@media(max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-list { max-height: 220px; }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        width: 100%;
+        height: 67px;
+        padding: 5px;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .sidebar .logo, .sidebar small { display: none; }
+
+    .nav {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .nav button {
+        text-align: center;
+        font-size: 11px;
+        padding: 10px 7px;
+    }
+
+    .main {
+        margin: 0;
+        padding: 19px 13px 90px;
+    }
+
+    .topbar { align-items: flex-start; }
+    .stats { gap: 9px; }
+    .stat { padding: 14px; }
+    .stat-number { font-size: 22px; }
+    .search { max-width: 150px; }
+    .profile-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
-<main class="screen">
 
-<section class="shell" id="welcome">
- <div class="brand">⌘ RUBIKA CONTROL</div>
- <h1>ورودت با چیه؟</h1>
- <p class="sub">
- برای تنظیم اندازه و چیدمان پنل، دستگاهت رو انتخاب کن.
- </p>
-
- <div class="choices">
-
-  <button class="choice" onclick="enterPanel('mobile')">
-   <svg viewBox="0 0 48 48" fill="none"
-    stroke="currentColor" stroke-width="2">
-    <rect x="13" y="3" width="22" height="42" rx="4"/>
-    <path d="M20 8h8M21 39h6"/>
-   </svg>
-   <strong>گوشی</strong>
-   <small>رابط جمع‌وجور موبایل</small>
-  </button>
-
-  <button class="choice" onclick="enterPanel('desktop')">
-   <svg viewBox="0 0 48 48" fill="none"
-    stroke="currentColor" stroke-width="2">
-    <rect x="3" y="5" width="42" height="29" rx="3"/>
-    <path d="M18 43h12M24 34v9M14 43h20"/>
-   </svg>
-   <strong>لپ‌تاپ</strong>
-   <small>نمایش گسترده دسکتاپ</small>
-  </button>
-
- </div>
- <div class="note">RUBIKA CONTROL PANEL</div>
+<section class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="logo">IR DATABASE</div>
+        <p class="subtitle">پنل مدیریت و پشتیبانی</p>
+        <input id="password" type="password" placeholder="رمز عبور مدیر">
+        <button class="primary" onclick="login()">ورود به پنل</button>
+        <p class="error" id="loginError"></p>
+    </div>
 </section>
 
-<section id="dashboard">
+<div class="app" id="app">
 
- <header class="topbar">
-  <div>
-   <div class="brand">RUBIKA CONTROL</div>
-   <h2>پنل مدیریت ربات</h2>
-  </div>
-  <div>
-   <span class="tag" id="deviceLabel"></span>
-   <button class="back" onclick="backToWelcome()">تغییر دستگاه</button>
-  </div>
- </header>
+<aside class="sidebar">
+    <div class="logo">IR DATABASE</div>
+    <small>مدیریت سیستم</small>
 
- <div class="layout">
-  <nav class="side">
-   <button class="active" onclick="showSection(this,'overview')">نمای کلی</button>
-   <button onclick="showSection(this,'messages')">پیام‌ها</button>
-   <button onclick="showSection(this,'settings')">تنظیمات ربات</button>
-  </nav>
+    <nav class="nav">
+        <button class="active" onclick="showPage('overview',this)">▦ نمای کلی</button>
+        <button onclick="showPage('chats',this)">▤ پیام‌ها</button>
+        <button onclick="showPage('tracking',this)">◉ پیگیری</button>
+        <button onclick="showPage('users',this)">♙ کاربران</button>
+        <button onclick="logout()">↪ خروج</button>
+    </nav>
+</aside>
 
-  <section class="content" id="panelContent">
-   <h3>خوش اومدی 👋</h3>
-   <p>
-    پوسته اولیه پنل آماده است.
-    اتصال واقعی به API روبیکا هنوز انجام نشده است.
-   </p>
-  </section>
- </div>
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h1 id="pageTitle">نمای کلی</h1>
+        <div class="subtitle">مرکز مدیریت IrDataBase</div>
+    </div>
+    <span class="status">● سیستم آنلاین</span>
+</header>
+
+<section class="page active" id="overview">
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">کل کاربران</div>
+            <div class="stat-number gold" id="totalUsers">۰</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">درخواست‌های باز</div>
+            <div class="stat-number purple" id="openChats">۰</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">درخواست‌های بسته</div>
+            <div class="stat-number green" id="closedChats">۰</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">پیام‌های خوانده‌نشده</div>
+            <div class="stat-number" id="unreadCount">۰</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h2>آخرین کاربران</h2>
+            <button class="secondary" onclick="loadData()">↻ بروزرسانی</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>شماره</th>
+                        <th>وضعیت</th>
+                    </tr>
+                </thead>
+                <tbody id="recentUsers"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="chats">
+    <div class="chat-layout">
+        <div class="chat-list">
+            <div style="padding:12px">
+                <input id="chatSearch" placeholder="جستجوی کاربر..." oninput="renderChats()">
+            </div>
+            <div id="chatItems"></div>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="panel-head">
+                    <div>
+                        <strong id="chatTitle">یک گفتگو انتخاب کنید</strong>
+                        <div class="subtitle" id="chatPhone"></div>
+                    </div>
+                    <div class="menu" id="chatMenu">
+                        <button class="secondary" onclick="toggleMenu()">⋮</button>
+                        <div class="menu-content">
+                            <button onclick="closeChat()">پایان مکالمه</button>
+                            <button class="danger" onclick="deleteChat()">🗑 پاک کردن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="empty">برای مشاهده پیام‌ها یک کاربر را انتخاب کنید.</div>
+            </div>
+
+            <div class="composer">
+                <input id="replyText" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key==='Enter')sendReply()">
+                <button class="primary" onclick="sendReply()">ارسال</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="tracking">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>پیگیری درخواست‌ها</h2>
+            <input class="search" id="trackingSearch" placeholder="جستجوی کاربر..." oninput="renderTracking()">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>کاربر</th>
+                        <th>شماره</th>
+                        <th>تاریخ عضویت</th>
+                        <th>وضعیت</th>
+                        <th>درصد پیشرفت</th>
+                    </tr>
+                </thead>
+                <tbody id="trackingRows"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="users">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>مدیریت کاربران</h2>
+            <input class="search" id="userSearch" placeholder="نام یا شماره..." oninput="renderUsers()">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام و نام خانوادگی</th>
+                        <th>شماره تماس</th>
+                        <th>شناسه</th>
+                        <th>تاریخ عضویت</th>
+                    </tr>
+                </thead>
+                <tbody id="userRows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel" id="profile" style="display:none">
+        <div class="panel-head">
+            <h2>پرونده کاربر</h2>
+            <button class="secondary" onclick="document.getElementById('profile').style.display='none'">بستن</button>
+        </div>
+        <div class="profile-grid" id="profileContent"></div>
+    </div>
 </section>
 
 </main>
+</div>
 
 <script>
-function enterPanel(device){
- document.body.classList.toggle("mobile",device==="mobile");
- document.getElementById("welcome").style.display="none";
- document.getElementById("dashboard").style.display="block";
- document.getElementById("deviceLabel").textContent=
- device==="mobile"?"حالت گوشی":"حالت لپ‌تاپ";
+let users = [];
+let chats = [];
+let selectedChat = null;
+
+async function api(url, options={}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    if (response.status === 401) {
+        showLogin();
+        throw new Error("لطفا دوباره وارد شوید");
+    }
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "خطا در ارتباط با سرور");
+    }
+
+    return data;
 }
 
-function backToWelcome(){
- document.getElementById("dashboard").style.display="none";
- document.getElementById("welcome").style.display="block";
+function showLogin() {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
 }
 
-function showSection(button,section){
- document.querySelectorAll(".side button")
- .forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+async function login() {
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("loginError");
 
- const data={
- overview:["نمای کلی","وضعیت ظاهری پنل آماده است. برای نمایش آمار واقعی باید ربات متصل شود."],
- messages:["مدیریت پیام‌ها","پس از اتصال API روبیکا، پیام‌های دریافتی در این قسمت نمایش داده می‌شوند."],
- settings:["تنظیمات ربات","توکن ربات باید فقط از متغیر محیطی سرور خوانده شود."]
- };
+    try {
+        await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({password})
+        });
 
- document.getElementById("panelContent").innerHTML=
- "<h3>"+data[section][0]+"</h3><p>"+data[section][1]+"</p>";
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        error.textContent = "";
+        await loadData();
+    } catch (e) {
+        error.textContent = e.message;
+    }
 }
+
+async function logout() {
+    try {
+        await api("/api/admin/logout", {method:"POST"});
+    } finally {
+        showLogin();
+    }
+}
+
+function showPage(id, button) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    const titles = {
+        overview:"نمای کلی",
+        chats:"پیام‌های پشتیبانی",
+        tracking:"پیگیری درخواست‌ها",
+        users:"مدیریت کاربران"
+    };
+
+    document.getElementById("pageTitle").textContent = titles[id];
+}
+
+async function loadData() {
+    try {
+        const [u,c,s] = await Promise.all([
+            api("/api/users"),
+            api("/api/chats"),
+            api("/api/stats")
+        ]);
+
+        users = u;
+        chats = c;
+
+        document.getElementById("totalUsers").textContent = s.users;
+        document.getElementById("openChats").textContent = s.open;
+        document.getElementById("closedChats").textContent = s.closed;
+
+        document.getElementById("unreadCount").textContent =
+            chats.reduce((sum,c) => sum + Number(c.unread || 0), 0);
+
+        renderUsers();
+        renderChats();
+        renderTracking();
+        renderRecent();
+    } catch(e) {
+        console.error(e);
+    }
+}
+
+function renderRecent() {
+    const target = document.getElementById("recentUsers");
+
+    target.innerHTML = users.slice(0,5).map(u => `
+        <tr>
+            <td>${escapeHTML(u.full_name || "بدون نام")}</td>
+            <td>${escapeHTML(u.phone || "-")}</td>
+            <td>${statusBadge(u.status)}</td>
+        </tr>
+    `).join("") || emptyRow(3);
+}
+
+function renderUsers() {
+    const q = (document.getElementById("userSearch")?.value || "").toLowerCase();
+
+    document.getElementById("userRows").innerHTML =
+        users.filter(u =>
+            (u.full_name || "").toLowerCase().includes(q) ||
+            (u.phone || "").includes(q)
+        ).map(u => `
+            <tr onclick="showProfile('${escapeJS(u.chat_id)}')" style="cursor:pointer">
+                <td>${escapeHTML(u.full_name || "-")}</td>
+                <td>${escapeHTML(u.phone || "-")}</td>
+                <td>${escapeHTML(u.chat_id)}</td>
+                <td>${formatDate(u.joined_at)}</td>
+            </tr>
+        `).join("") || emptyRow(4);
+}
+
+function renderChats() {
+    const q = (document.getElementById("chatSearch")?.value || "").toLowerCase();
+
+    document.getElementById("chatItems").innerHTML =
+        chats.filter(c =>
+            (c.full_name || "").toLowerCase().includes(q) ||
+            (c.phone || "").includes(q)
+        ).map(c => `
+            <div class="chat-item ${selectedChat === c.chat_id ? "selected" : ""}"
+                 onclick="selectChat('${escapeJS(c.chat_id)}')">
+                <div class="chat-name">${escapeHTML(c.full_name || "کاربر")}</div>
+                <div class="chat-date">${formatDate(c.last_activity)}</div>
+                ${Number(c.unread) ? `<span class="badge new">${c.unread} خوانده‌نشده</span>` : ""}
+            </div>
+        `).join("") || `<div class="empty">گفتگویی وجود ندارد.</div>`;
+}
+
+function renderTracking() {
+    const q = (document.getElementById("trackingSearch")?.value || "").toLowerCase();
+
+    document.getElementById("trackingRows").innerHTML =
+        users.filter(u =>
+            (u.full_name || "").toLowerCase().includes(q)
+        ).map(u => {
+            const progress = u.closed ? 100 : (u.status === "answered" ? 70 : 25);
+
+            return `
+                <tr>
+                    <td>${escapeHTML(u.full_name || "-")}</td>
+                    <td>${escapeHTML(u.phone || "-")}</td>
+                    <td>${formatDate(u.joined_at)}</td>
+                    <td>${statusBadge(u.status)}</td>
+                    <td>
+                        ${progress}%
+                        <div class="progress"><div style="width:${progress}%"></div></div>
+                    </td>
+                </tr>
+            `;
+        }).join("") || emptyRow(5);
+}
+
+async function selectChat(id) {
+    selectedChat = id;
+
+    const c = chats.find(x => x.chat_id === id);
+
+    document.getElementById("chatTitle").textContent = c?.full_name || "کاربر";
+    document.getElementById("chatPhone").textContent = c?.phone || "";
+
+    renderChats();
+
+    try {
+        const messages = await api("/api/messages/" + encodeURIComponent(id));
+
+        document.getElementById("messages").innerHTML =
+            messages.map(m => `
+                <div class="bubble ${m.sender === "user" ? "user" : "admin"}">
+                    ${escapeHTML(m.text)}
+                    <div class="chat-date">${formatDate(m.created_at)}</div>
+                </div>
+            `).join("") || `<div class="empty">هنوز پیامی ثبت نشده است.</div>`;
+
+        document.getElementById("messages").scrollTop =
+            document.getElementById("messages").scrollHeight;
+
+        loadData();
+    } catch(e) {
+        alert(e.message);
+    }
+}
+
+async function sendReply() {
+    if (!selectedChat) return alert("ابتدا یک گفتگو انتخاب کنید.");
+
+    const input = document.getElementById("replyText");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    try {
+        await api("/api/reply", {
+            method:"POST",
+            body:JSON.stringify({
+                chat_id:selectedChat,
+                text
+            })
+        });
+
+        input.value = "";
+        await selectChat(selectedChat);
+        await loadData();
+    } catch(e) {
+        alert(e.message);
+    }
+}
+
+function toggleMenu() {
+    document.getElementById("chatMenu").classList.toggle("open");
+}
+
+async function closeChat() {
+    if (!selectedChat) return;
+    if (!confirm("مکالمه این کاربر پایان یابد؟")) return;
+
+    try {
+        await api("/api/chat/close", {
+            method:"POST",
+            body:JSON.stringify({chat_id:selectedChat})
+        });
+
+        alert("مکالمه بسته شد.");
+        await loadData();
+    } catch(e) {
+        alert(e.message);
+    }
+}
+
+async function deleteChat() {
+    if (!selectedChat) return;
+
+    if (!confirm("تمام اطلاعات و پیام‌های این کاربر برای همیشه حذف شود؟")) return;
+
+    if (prompt("برای تایید نهایی کلمه DELETE را وارد کنید:") !== "DELETE") {
+        return;
+    }
+
+    try {
+        await api("/api/chat/delete", {
+            method:"POST",
+            body:JSON.stringify({
+                chat_id:selectedChat,
+                confirm:"DELETE"
+            })
+        });
+
+        selectedChat = null;
+        document.getElementById("chatTitle").textContent = "یک گفتگو انتخاب کنید";
+        document.getElementById("chatPhone").textContent = "";
+        document.getElementById("messages").innerHTML = "";
+        await loadData();
+    } catch(e) {
+        alert(e.message);
+    }
+}
+
+function showProfile(id) {
+    const u = users.find(x => x.chat_id === id);
+    if (!u) return;
+
+    const messageCount = chats.find(x => x.chat_id === id)?.message_count || 0;
+
+    document.getElementById("profile").style.display = "block";
+
+    document.getElementById("profileContent").innerHTML = `
+        <div class="profile-field"><small>نام کامل</small>${escapeHTML(u.full_name || "-")}</div>
+        <div class="profile-field"><small>شماره تماس</small>${escapeHTML(u.phone || "-")}</div>
+        <div class="profile-field"><small>شناسه روبیکا</small>${escapeHTML(u.chat_id)}</div>
+        <div class="profile-field"><small>تاریخ عضویت</small>${formatDate(u.joined_at)}</div>
+        <div class="profile-field"><small>آخرین فعالیت</small>${formatDate(u.last_activity)}</div>
+        <div class="profile-field"><small>تعداد پیام‌ها</small>${messageCount}</div>
+    `;
+
+    document.getElementById("profile").scrollIntoView({behavior:"smooth"});
+}
+
+function statusBadge(status) {
+    const names = {
+        new:"جدید",
+        answered:"پاسخ داده شده",
+        closed:"بسته شده",
+        reviewing:"در حال بررسی",
+        support:"در انتظار پشتیبانی"
+    };
+
+    const color = status === "closed" ? "closed" :
+        status === "answered" ? "answered" : "new";
+
+    return `<span class="badge ${color}">${names[status] || status || "-"}</span>`;
+}
+
+function formatDate(value) {
+    if (!value) return "-";
+    return new Date(value).toLocaleString("fa-IR");
+}
+
+function emptyRow(cols) {
+    return `<tr><td colspan="${cols}" class="empty">اطلاعاتی وجود ندارد.</td></tr>`;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    }[c]));
+}
+
+function escapeJS(value) {
+    return String(value ?? "").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,"&quot;");
+}
+
+document.addEventListener("click", e => {
+    if (!e.target.closest(".menu")) {
+        document.getElementById("chatMenu").classList.remove("open");
+    }
+});
+
+document.getElementById("password").addEventListener("keydown", e => {
+    if (e.key === "Enter") login();
+});
+
+setInterval(() => {
+    if (document.getElementById("app").style.display === "block") {
+        loadData();
+    }
+}, 15000);
 </script>
 
 </body>
 </html>
+ 
